@@ -31,7 +31,7 @@
               surface: '#0D1322',
               card: '#111827',
               cyan: '#00E5FF',
-              violet: '#A855F7',
+              violet: '#8B5CF6',
               tg: '#2AABEE',
             },
           },
@@ -66,10 +66,11 @@
       animation: ambientPulse 9s ease-in-out infinite;
     }
 
-    body {
+    html, body {
       background-color: #070B14;
       color: #F1F5F9;
       min-height: 100vh;
+      max-width: 100%;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
@@ -77,16 +78,16 @@
     /* Cyber glass card with subtle gradient border */
     .cyber-card {
       position: relative;
-      background: linear-gradient(160deg, rgba(17, 24, 39, 0.88) 0%, rgba(11, 16, 29, 0.94) 100%);
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.9) 0%, rgba(11, 16, 29, 0.96) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.14);
       transition: transform 0.18s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .cyber-card:hover {
-      border-color: rgba(0, 229, 255, 0.35);
-      box-shadow: 0 10px 30px -10px rgba(0, 229, 255, 0.16), 0 4px 16px -6px rgba(168, 85, 247, 0.18);
+      border-color: rgba(0, 229, 255, 0.4);
+      box-shadow: 0 10px 30px -10px rgba(0, 229, 255, 0.18), 0 4px 16px -6px rgba(139, 92, 246, 0.22);
     }
 
     .cyber-card:active {
@@ -96,32 +97,32 @@
     /* Featured spotlight gradient border */
     .spotlight-box {
       background:
-        linear-gradient(145deg, rgba(13, 19, 34, 0.96), rgba(9, 13, 24, 0.98)) padding-box,
-        linear-gradient(125deg, rgba(0, 229, 255, 0.55), rgba(168, 85, 247, 0.55), rgba(0, 229, 255, 0.2)) border-box;
+        linear-gradient(145deg, rgba(13, 19, 34, 0.97), rgba(9, 13, 24, 0.99)) padding-box,
+        linear-gradient(125deg, rgba(0, 229, 255, 0.65), rgba(139, 92, 246, 0.65), rgba(0, 229, 255, 0.25)) border-box;
       border: 1px solid transparent;
       box-shadow: 0 12px 32px -12px rgba(0, 229, 255, 0.22);
     }
 
     /* Primary cyber gradient button */
     .btn-cyber-primary {
-      background: linear-gradient(135deg, #00D2FF 0%, #3B82F6 50%, #9333EA 100%);
-      box-shadow: 0 6px 20px -6px rgba(59, 130, 246, 0.55);
+      background: linear-gradient(135deg, #00E5FF 0%, #3B82F6 48%, #8B5CF6 100%);
+      box-shadow: 0 6px 20px -6px rgba(139, 92, 246, 0.55);
       transition: filter 0.18s ease, transform 0.15s ease;
     }
 
     .btn-cyber-primary:hover {
-      filter: brightness(1.1);
+      filter: brightness(1.08);
     }
 
     .btn-cyber-primary:active {
       transform: scale(0.97);
     }
 
-    /* Bottom sheet slide-up */
-    @keyframes sheetSlideUp {
+    /* Modal entrance animation */
+    @keyframes modalSlideUp {
       from {
-        transform: translateY(100%);
-        opacity: 0.7;
+        transform: translateY(24px);
+        opacity: 0;
       }
       to {
         transform: translateY(0);
@@ -129,14 +130,14 @@
       }
     }
 
-    .sheet-animate {
-      animation: sheetSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .modal-animate {
+      animation: modalSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Toast animation */
     @keyframes toastPop {
       from {
-        transform: translate(-50%, 16px) scale(0.95);
+        transform: translate(-50%, 14px) scale(0.95);
         opacity: 0;
       }
       to {
@@ -155,7 +156,7 @@
   <!-- Ambient Top Cyber-Neural Glow -->
   <div class="pointer-events-none fixed inset-x-0 top-0 h-80 overflow-hidden z-0">
     <div class="ambient-glow absolute -top-24 left-1/4 w-72 h-72 rounded-full bg-[#00E5FF]/15 blur-[95px]"></div>
-    <div class="ambient-glow absolute -top-20 right-1/5 w-72 h-72 rounded-full bg-[#A855F7]/15 blur-[95px]" style="animation-delay: -4s;"></div>
+    <div class="ambient-glow absolute -top-20 right-1/5 w-72 h-72 rounded-full bg-[#8B5CF6]/18 blur-[95px]" style="animation-delay: -4s;"></div>
   </div>
 
   <!-- Main App Wrapper -->
@@ -164,44 +165,43 @@
     <!-- Header -->
     <header class="mb-4 flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0 flex-1">
-        <!-- Custom Geometric Neural Node Emblem (Matches Channel Avatar & Banner) -->
-        <div class="relative w-12 h-12 rounded-2xl bg-[#0D1322] border border-cyan-400/40 flex items-center justify-center shadow-[0_0_20px_-4px_rgba(0,229,255,0.35)] shrink-0">
+        <!-- Custom Geometric Neural Node Emblem -->
+        <div class="relative w-12 h-12 rounded-2xl bg-[#0D1322] border border-[#00E5FF]/40 flex items-center justify-center shadow-[0_0_22px_-4px_rgba(0,229,255,0.4)] shrink-0">
           <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="neuralGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#00E5FF" />
                 <stop offset="55%" stop-color="#3B82F6" />
-                <stop offset="100%" stop-color="#A855F7" />
+                <stop offset="100%" stop-color="#8B5CF6" />
               </linearGradient>
             </defs>
-            <!-- Outer Hexagon -->
             <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="url(#neuralGrad)" stroke-width="2.2" fill="none" />
-            <!-- Inner Neural Mesh -->
             <line x1="32" y1="6" x2="32" y2="58" stroke="url(#neuralGrad)" stroke-width="1.4" opacity="0.7" />
             <line x1="10" y1="19" x2="54" y2="45" stroke="url(#neuralGrad)" stroke-width="1.4" opacity="0.7" />
             <line x1="54" y1="19" x2="10" y2="45" stroke="url(#neuralGrad)" stroke-width="1.4" opacity="0.7" />
             <polygon points="32,17 44,25 44,39 32,47 20,39 20,25" stroke="url(#neuralGrad)" stroke-width="1.5" fill="none" opacity="0.85" />
-            <!-- Nodes -->
             <circle cx="32" cy="6" r="3.2" fill="#00E5FF" />
-            <circle cx="54" cy="19" r="3" fill="#60A5FA" />
-            <circle cx="54" cy="45" r="3.2" fill="#A855F7" />
-            <circle cx="32" cy="58" r="3.2" fill="#9333EA" />
-            <circle cx="10" cy="45" r="3" fill="#38BDF8" />
+            <circle cx="54" cy="19" r="3" fill="#38BDF8" />
+            <circle cx="54" cy="45" r="3.2" fill="#8B5CF6" />
+            <circle cx="32" cy="58" r="3.2" fill="#7C3AED" />
+            <circle cx="10" cy="45" r="3" fill="#00E5FF" />
             <circle cx="10" cy="19" r="3.2" fill="#00E5FF" />
             <circle cx="32" cy="32" r="4" fill="url(#neuralGrad)" />
           </svg>
         </div>
 
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 class="text-[17px] sm:text-xl font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-[17px] sm:text-xl font-extrabold tracking-tight text-white leading-tight whitespace-nowrap shrink-0">
               AI Tools Hub
             </h1>
-            <span id="toolsCountBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300 whitespace-nowrap shrink-0">
+            <span id="toolsCountBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/35 text-[#00E5FF] whitespace-nowrap shrink-0">
               8 tools
             </span>
           </div>
-          <p class="text-[11px] sm:text-xs text-slate-400 leading-snug mt-0.5">Daily AI tools &amp; copy-paste Shorts prompts</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 leading-snug mt-0.5">
+            Daily AI tools &amp; copy-paste Shorts prompts
+          </p>
         </div>
       </div>
 
@@ -211,7 +211,7 @@
         href="https://t.me/AI_Tools_Stack"
         target="_blank"
         rel="noopener noreferrer"
-        class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0D1322]/90 hover:bg-slate-800 border border-cyan-400/30 text-xs font-semibold text-white shadow-sm transition-colors whitespace-nowrap"
+        class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0D1322]/95 hover:bg-slate-800 border border-[#00E5FF]/35 text-xs font-semibold text-white shadow-sm transition-colors whitespace-nowrap"
       >
         <svg class="w-3.5 h-3.5 text-[#2AABEE] shrink-0" fill="currentColor" viewBox="0 0 24 24">
           <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
@@ -220,17 +220,17 @@
       </a>
     </header>
 
-    <!-- Featured "Trending from Shorts" Spotlight Card -->
+    <!-- Featured "Trending from Latest Short" Spotlight Card -->
     <section id="spotlightSection" class="mb-4">
       <!-- Rendered dynamically from featured tool -->
     </section>
 
     <!-- Sticky Search & Filter Bar -->
-    <div class="sticky top-0 z-30 -mx-4 px-4 pt-2 pb-2.5 bg-[#070B14]/90 backdrop-blur-xl border-b border-slate-800/60 mb-4">
-      <!-- Search Input + Free Only Toggle Switch -->
-      <div class="flex items-center gap-2 mb-2.5">
+    <div class="sticky top-0 z-30 -mx-4 px-4 pt-2 pb-2.5 bg-[#070B14]/92 backdrop-blur-xl border-b border-slate-800/70 mb-4">
+      <!-- Single-Row Search Input + Free Only Toggle Switch -->
+      <div class="flex items-center gap-2 mb-2.5 min-w-0">
         <div class="relative flex-1 min-w-0">
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -239,13 +239,13 @@
             id="searchInput"
             type="text"
             placeholder="Search AI tool, prompt, or task..."
-            class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-[#0D1322] border border-slate-700/75 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all"
+            class="w-full min-w-0 pl-9 pr-8 py-2.5 rounded-xl bg-[#0D1322] border border-slate-700/80 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#00E5FF] focus:ring-2 focus:ring-[#00E5FF]/20 transition-all"
           />
           <button
             id="clearSearchBtn"
             type="button"
             aria-label="Clear search"
-            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white transition-colors"
+            class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-white transition-colors"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -253,34 +253,34 @@
           </button>
         </div>
 
-        <!-- Free Only Toggle Switch -->
+        <!-- Free Only Sliding Toggle Switch -->
         <button
           id="freeOnlyToggle"
           type="button"
           role="switch"
           aria-checked="false"
-          class="shrink-0 inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all bg-[#0D1322] text-slate-200 border-slate-700/75 hover:border-cyan-400/40"
+          class="shrink-0 inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all bg-[#0D1322] text-slate-200 border-slate-700/80 hover:border-[#00E5FF]/40 whitespace-nowrap"
         >
-          <span class="whitespace-nowrap">Free Only</span>
-          <span id="freeOnlyTrack" class="relative inline-flex h-4 w-7 items-center rounded-full bg-slate-700 transition-colors">
+          <span>Free Only</span>
+          <span id="freeOnlyTrack" class="relative inline-flex h-4 w-7 items-center rounded-full bg-slate-700 transition-colors shrink-0">
             <span id="freeOnlyThumb" class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform translate-x-0.5"></span>
           </span>
         </button>
       </div>
 
-      <!-- Horizontal Category Pills with Counts -->
+      <!-- Horizontally Scrollable Category Pills with Live Counts -->
       <div id="categoryFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-        <!-- Pills rendered by JS -->
+        <!-- Category pills rendered by JS -->
       </div>
     </div>
 
     <!-- Tools Grid (Single Column on Mobile) -->
     <main id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-      <!-- Cards rendered by JS -->
+      <!-- Tool cards rendered immediately by JS -->
     </main>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-14 px-4 rounded-3xl bg-[#0D1322]/70 border border-slate-800/80">
+    <div id="emptyState" class="hidden text-center py-14 px-4 rounded-3xl bg-[#0D1322]/75 border border-slate-800/80 mt-2">
       <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-800/90 border border-slate-700/70 flex items-center justify-center text-2xl">
         🛸
       </div>
@@ -300,9 +300,9 @@
 
   <!-- Fixed Bottom Telegram Channel Bar -->
   <div class="fixed inset-x-0 bottom-0 z-40 bg-[#0A0F1C]/95 backdrop-blur-xl border-t border-slate-800/90 px-3.5 py-2.5">
-    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2.5">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2.5 min-w-0">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-full bg-[#2AABEE]/15 border border-[#2AABEE]/30 flex items-center justify-center shrink-0">
+        <div class="w-9 h-9 rounded-full bg-[#2AABEE]/15 border border-[#2AABEE]/35 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5 text-[#2AABEE]" fill="currentColor" viewBox="0 0 24 24">
             <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
           </svg>
@@ -326,10 +326,97 @@
     </div>
   </div>
 
+  <!-- Tool Details & Full English Prompt Modal -->
+  <div id="promptModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div id="modalBackdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="modal-animate relative z-10 w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#0D1322] border border-slate-700/80 p-5 shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-3 mb-3.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="modalIcon" class="w-12 h-12 rounded-xl bg-slate-800/90 border border-slate-700/80 flex items-center justify-center text-2xl shrink-0">
+            ✂️
+          </div>
+          <div class="min-w-0">
+            <h3 id="modalTitle" class="text-lg font-extrabold text-white leading-tight truncate">Tool Name</h3>
+            <div class="flex items-center gap-1.5 flex-wrap mt-1">
+              <span id="modalPricing" class="text-[11px] font-semibold px-2 py-0.5 rounded-full">Freemium</span>
+              <span id="modalViralTag" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#8B5CF6]/15 text-purple-300 border border-[#8B5CF6]/35"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="modalBookmarkBtn"
+            type="button"
+            aria-label="Bookmark tool"
+            class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700/70 text-slate-400 transition-colors"
+          >
+            ★
+          </button>
+          <button
+            id="closeModalBtn"
+            type="button"
+            aria-label="Close modal"
+            class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700/70 text-slate-300 transition-colors"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <p id="modalDescription" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3.5"></p>
+
+      <!-- Pro Tip -->
+      <div class="rounded-2xl bg-[#00E5FF]/8 border border-[#00E5FF]/25 p-3 mb-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#00E5FF] mb-1">Creator Workflow Tip</p>
+        <p id="modalProTip" class="text-xs text-slate-200 leading-relaxed"></p>
+      </div>
+
+      <!-- Full English Prompt Box -->
+      <div class="mb-4">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ready-to-Use Prompt</span>
+          <button
+            id="quickCopyBtn"
+            type="button"
+            class="text-xs font-semibold text-[#00E5FF] hover:underline"
+          >
+            Quick Copy
+          </button>
+        </div>
+        <pre id="modalPrompt" class="font-mono text-xs text-slate-100 bg-[#070B14] border border-slate-800 rounded-2xl p-3.5 whitespace-pre-wrap break-words leading-relaxed select-all"></pre>
+      </div>
+
+      <!-- Modal Action Row -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          id="modalCopyBtn"
+          type="button"
+          class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-white text-xs sm:text-sm font-semibold transition-colors"
+        >
+          <span>Copy Prompt</span>
+        </button>
+        <a
+          id="modalOpenLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl btn-cyber-primary text-white text-xs sm:text-sm font-bold"
+        >
+          <span>Open Tool</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div
     id="toast"
-    class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-xl shadow-cyan-500/25 flex items-center gap-2 whitespace-nowrap"
+    class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-gradient-to-r from-[#00E5FF] to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-xl shadow-cyan-500/25 flex items-center gap-2 whitespace-nowrap"
   >
     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -339,12 +426,8 @@
 
   <script>
     /* =========================================================================
-     * 1. OWNER CONFIGURATION & CURATED STARTER TOOLS DATA
-     *    - Update `TELEGRAM_CHANNEL_URL` with your actual channel link.
-     *    - Swap `affiliateUrl` values with your own referral/affiliate links.
-     *    - Set `featured: true` on whichever tool you featured in your latest Short.
+     * 1. CONFIGURATION & STARTER TOOLS DATA (8 TOOLS)
      * ========================================================================= */
-
     const TELEGRAM_CHANNEL_URL = 'https://t.me/AI_Tools_Stack';
 
     const CATEGORIES = [
@@ -378,7 +461,6 @@ For each clip provide:
 1. Hook Line (first 3 seconds that stop the scroll)
 2. On-Screen Title (max 5 words, high curiosity)
 3. Cut Trigger (exact sentence where the clip should end so viewers replay)`,
-        // Replace with your affiliate URL:
         affiliateUrl: 'https://www.opus.pro/?ref=YOUR_AFFILIATE_ID',
       },
       {
@@ -401,7 +483,6 @@ For each clip provide:
 (0.3s beat)
 
 "Paste your script, choose a natural voice preset, and export crisp audio ready for CapCut."`,
-        // Replace with your affiliate URL:
         affiliateUrl: 'https://elevenlabs.io/?from=YOUR_AFFILIATE_ID',
       },
       {
@@ -418,7 +499,6 @@ For each clip provide:
         description: 'Generate photorealistic thumbnails, glowing cyber visuals, and scroll-stopping b-roll in seconds.',
         proTip: 'Use --ar 9:16 for vertical Shorts b-roll or --ar 16:9 for YouTube thumbnails. Keep lighting and lens terms explicit.',
         prompt: `Ultra-clean dark futuristic desk setup, glowing cyan and violet holographic AI dashboard floating in mid-air, dramatic rim lighting, shallow depth of field, shot on 35mm f/1.4 lens, hyper-detailed commercial photography, no text --ar 9:16 --v 6.1`,
-        // Replace with your affiliate URL:
         affiliateUrl: 'https://www.midjourney.com/?ref=YOUR_AFFILIATE_ID',
       },
       {
@@ -441,7 +521,6 @@ Strict Rules:
 - Under 12 words per hook
 - Open with a bold contrast, time saved, or hidden mistake
 - 6th-grade reading level, zero fluff or "In this video..." intros.`,
-        // Replace with your affiliate URL:
         affiliateUrl: 'https://claude.ai/?ref=YOUR_AFFILIATE_ID',
       },
       {
@@ -462,7 +541,6 @@ Give me:
 1. One-sentence summary of each workflow
 2. Real time/money saved
 3. Direct source links so I can verify every claim.`,
-        // Replace with your affiliate URL:
         affiliateUrl: 'https://www.perplexity.ai/?ref=YOUR_AFFILIATE_ID',
       },
       {
@@ -484,7 +562,6 @@ Give me:
 3. Pacing: Add subtle 105% zoom punch-in every 3.5 seconds
 4. Audio Mix: Voice at 0dB, background beat ducked to -24dB
 5. Loop Ending: Cut final frame mid-motion into opening frame.`,
-        // Replace with your affiliate URL:
         affiliateUrl: 'https://www.capcut.com/?ref=YOUR_AFFILIATE_ID',
       },
       {
@@ -505,7 +582,6 @@ Give me:
 2. AI Module: Rewrite note into a punchy 2-line Telegram post + 3 bullet takeaways
 3. Router: Format Markdown cleanly with CTA link
 4. Telegram Bot Module: Publish to channel & mark row "Published".`,
-        // Replace with your affiliate URL:
         affiliateUrl: 'https://www.make.com/en/register?pc=YOUR_AFFILIATE_ID',
       },
       {
@@ -522,13 +598,12 @@ Give me:
         description: 'Generate custom, copyright-safe background music & clean tech beats from a simple text prompt.',
         proTip: 'Always enable "Instrumental" mode when generating Shorts background tracks so vocals never clash with your narration.',
         prompt: `Instrumental only. Clean futuristic tech lo-fi beat, soft ambient synth pads, crisp minimal electronic percussion, 96 BPM, focused and modern creator vibe, smooth loopable background music for a YouTube Short tutorial.`,
-        // Replace with your affiliate URL:
         affiliateUrl: 'https://suno.com/?ref=YOUR_AFFILIATE_ID',
       },
     ];
 
     /* =========================================================================
-     * 2. TELEGRAM WEBAPP SDK & HAPTIC HELPERS
+     * 2. TELEGRAM WEBAPP SDK & SAFE HELPERS
      * ========================================================================= */
     const tg = window.Telegram?.WebApp;
     try {
@@ -539,7 +614,7 @@ Give me:
         tg.setBackgroundColor?.('#070B14');
       }
     } catch (err) {
-      console.warn('Telegram WebApp SDK unavailable:', err);
+      console.warn('Telegram WebApp SDK init fallback:', err);
     }
 
     function haptic(type = 'light') {
@@ -551,6 +626,7 @@ Give me:
     }
 
     function openExternalUrl(url) {
+      if (!url) return;
       haptic('light');
       try {
         if (tg?.openLink) {
@@ -575,7 +651,7 @@ Give me:
     }
 
     /* =========================================================================
-     * 3. STATE & LOCALSTORAGE BOOKMARKS
+     * 3. STATE & BOOKMARKS
      * ========================================================================= */
     const SAVED_STORAGE_KEY = 'ai_tools_hub_saved_v1';
     let savedIds = new Set();
@@ -615,7 +691,7 @@ Give me:
     let toastTimeout = null;
 
     /* =========================================================================
-     * 4. DOM ELEMENT REFERENCES
+     * 4. SAFE DOM REFERENCES
      * ========================================================================= */
     const el = {
       toolsCountBadge: document.getElementById('toolsCountBadge'),
@@ -631,7 +707,6 @@ Give me:
       toolsGrid: document.getElementById('toolsGrid'),
       emptyState: document.getElementById('emptyState'),
       resetFiltersBtn: document.getElementById('resetFiltersBtn'),
-      // Modal
       promptModal: document.getElementById('promptModal'),
       modalBackdrop: document.getElementById('modalBackdrop'),
       closeModalBtn: document.getElementById('closeModalBtn'),
@@ -646,28 +721,30 @@ Give me:
       quickCopyBtn: document.getElementById('quickCopyBtn'),
       modalCopyBtn: document.getElementById('modalCopyBtn'),
       modalOpenLink: document.getElementById('modalOpenLink'),
-      // Toast
       toast: document.getElementById('toast'),
       toastMessage: document.getElementById('toastMessage'),
     };
 
-    // Wire channel buttons
-    el.headerChannelBtn.href = TELEGRAM_CHANNEL_URL;
-    el.footerChannelBtn.href = TELEGRAM_CHANNEL_URL;
-    el.headerChannelBtn.addEventListener('click', openTelegramChannel);
-    el.footerChannelBtn.addEventListener('click', openTelegramChannel);
+    if (el.headerChannelBtn) {
+      el.headerChannelBtn.href = TELEGRAM_CHANNEL_URL;
+      el.headerChannelBtn.addEventListener('click', openTelegramChannel);
+    }
+    if (el.footerChannelBtn) {
+      el.footerChannelBtn.href = TELEGRAM_CHANNEL_URL;
+      el.footerChannelBtn.addEventListener('click', openTelegramChannel);
+    }
 
     /* =========================================================================
      * 5. RENDERING FUNCTIONS
      * ========================================================================= */
     function getPricingBadgeStyle(pricing) {
       if (pricing === 'Free') {
-        return 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+        return 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
       }
       if (pricing === 'Freemium') {
-        return 'bg-cyan-500/15 text-cyan-300 border border-cyan-400/30';
+        return 'bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/35';
       }
-      return 'bg-purple-500/15 text-purple-300 border border-purple-400/30';
+      return 'bg-[#8B5CF6]/15 text-purple-300 border border-[#8B5CF6]/35';
     }
 
     function getCategoryCount(catId) {
@@ -681,6 +758,7 @@ Give me:
     }
 
     function renderSpotlight() {
+      if (!el.spotlightSection) return;
       const featured = TOOLS_DATA.find((t) => t.featured) || TOOLS_DATA[0];
       if (!featured) {
         el.spotlightSection.innerHTML = '';
@@ -690,8 +768,8 @@ Give me:
       el.spotlightSection.innerHTML = `
         <div class="spotlight-box rounded-2xl p-4">
           <div class="flex items-center justify-between gap-2 mb-3.5">
-            <span class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">
-              <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#00E5FF] animate-pulse"></span>
+            <span class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#00E5FF]">
+              <span class="w-2 h-2 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF] animate-pulse"></span>
               Trending from Latest Short
             </span>
             <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${getPricingBadgeStyle(featured.pricing)} shrink-0">
@@ -725,7 +803,7 @@ Give me:
               data-open-url="${featured.affiliateUrl}"
               target="_blank"
               rel="noopener noreferrer"
-              class="open-tool-link flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl btn-cyber-primary text-white text-xs sm:text-sm font-bold"
+              class="spotlight-open-link flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl btn-cyber-primary text-white text-xs sm:text-sm font-bold"
             >
               <span>Open</span>
               <span>↗</span>
@@ -738,14 +816,27 @@ Give me:
       if (copyBtn) {
         copyBtn.addEventListener('click', () => copyPromptText(featured.prompt));
       }
+
+      const openLink = el.spotlightSection.querySelector('.spotlight-open-link');
+      if (openLink) {
+        openLink.addEventListener('click', (e) => {
+          if (tg?.openLink) {
+            e.preventDefault();
+            openExternalUrl(featured.affiliateUrl);
+          } else {
+            haptic('light');
+          }
+        });
+      }
     }
 
     function renderCategories() {
+      if (!el.categoryFilters) return;
       el.categoryFilters.innerHTML = CATEGORIES.map((cat) => {
         const isActive = cat.id === activeCategory;
         const count = getCategoryCount(cat.id);
         const activeClasses =
-          'bg-gradient-to-r from-cyan-500/25 to-purple-500/25 text-white border-cyan-400/60 shadow-sm shadow-cyan-500/15';
+          'bg-gradient-to-r from-[#00E5FF]/25 to-[#8B5CF6]/25 text-white border-[#00E5FF]/65 shadow-sm shadow-cyan-500/15';
         const inactiveClasses =
           'bg-[#0D1322] text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200';
 
@@ -753,23 +844,23 @@ Give me:
           <button
             type="button"
             data-cat="${cat.id}"
-            class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+            class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all whitespace-nowrap ${
               isActive ? activeClasses : inactiveClasses
             }"
           >
             ${cat.icon ? `<span>${cat.icon}</span>` : ''}
             <span>${cat.label}</span>
-            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${
-              isActive ? 'bg-cyan-400/20 text-cyan-200' : 'bg-slate-800 text-slate-400'
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full ${
+              isActive ? 'bg-[#00E5FF]/20 text-cyan-200' : 'bg-slate-800 text-slate-400'
             }">${count}</span>
           </button>
         `;
       }).join('');
 
-      document.querySelectorAll('.cat-pill').forEach((btn) => {
+      el.categoryFilters.querySelectorAll('.cat-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
           haptic('light');
-          activeCategory = btn.getAttribute('data-cat');
+          activeCategory = btn.getAttribute('data-cat') || 'All';
           renderCategories();
           renderTools();
         });
@@ -810,28 +901,31 @@ Give me:
     }
 
     function renderTools() {
+      if (!el.toolsGrid) return;
       const filtered = getFilteredTools();
-      el.toolsCountBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'tool' : 'tools'}`;
+      if (el.toolsCountBadge) {
+        el.toolsCountBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'tool' : 'tools'}`;
+      }
 
       if (filtered.length === 0) {
         el.toolsGrid.innerHTML = '';
-        el.emptyState.classList.remove('hidden');
+        el.emptyState?.classList.remove('hidden');
         return;
       }
 
-      el.emptyState.classList.add('hidden');
+      el.emptyState?.classList.add('hidden');
       el.toolsGrid.innerHTML = filtered
         .map((tool) => {
           const isSaved = savedIds.has(tool.id);
           const primaryCategory = tool.categories.find((c) => c !== 'Trending') || tool.categories[0];
 
           return `
-            <article class="cyber-card rounded-2xl p-4 flex flex-col justify-between">
+            <article class="cyber-card rounded-2xl p-4 flex flex-col justify-between min-w-0">
               <div class="cursor-pointer card-body-trigger" data-details-id="${tool.id}">
-                <!-- Top Badges & Bookmark -->
-                <div class="flex items-center justify-between gap-2 mb-3.5">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/70">
+                <!-- Top Badges & Bookmark Star -->
+                <div class="flex items-start justify-between gap-2 mb-3.5">
+                  <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/75">
                       ${primaryCategory}
                     </span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${getPricingBadgeStyle(tool.pricing)}">
@@ -839,7 +933,7 @@ Give me:
                     </span>
                     ${
                       tool.viralTag
-                        ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/30">${tool.viralTag}</span>`
+                        ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#8B5CF6]/15 text-purple-300 border border-[#8B5CF6]/35">${tool.viralTag}</span>`
                         : ''
                     }
                   </div>
@@ -850,7 +944,7 @@ Give me:
                     aria-label="Bookmark ${tool.name}"
                     class="save-btn w-7 h-7 rounded-lg flex items-center justify-center text-sm border transition-colors shrink-0 ${
                       isSaved
-                        ? 'bg-amber-400/15 border-amber-400/40 text-amber-300'
+                        ? 'bg-amber-400/15 border-amber-400/45 text-amber-300'
                         : 'bg-slate-800/70 border-slate-700/70 text-slate-400 hover:text-white'
                     }"
                   >
@@ -859,13 +953,13 @@ Give me:
                 </div>
 
                 <!-- Icon, Title & Description -->
-                <div class="flex items-center gap-3.5 mb-4">
+                <div class="flex items-start gap-3.5 mb-4">
                   <div class="w-12 h-12 rounded-xl bg-slate-800/90 border border-slate-700/80 flex items-center justify-center text-2xl shrink-0">
                     ${tool.icon}
                   </div>
                   <div class="min-w-0 flex-1">
                     <h3 class="text-base sm:text-lg font-extrabold text-white tracking-tight leading-tight">${tool.name}</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed mt-0.5 line-clamp-2">
+                    <p class="text-xs text-slate-300 leading-relaxed mt-1 break-words">
                       ${tool.description}
                     </p>
                   </div>
@@ -877,7 +971,7 @@ Give me:
                 <button
                   type="button"
                   data-instant-copy="${tool.id}"
-                  class="instant-copy-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#0D1526] hover:bg-slate-800 border border-slate-700/90 text-white text-xs sm:text-sm font-semibold transition-colors"
+                  class="instant-copy-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#0D1526] hover:bg-slate-800 border border-slate-700/90 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
                 >
                   <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -890,7 +984,7 @@ Give me:
                   data-open-url="${tool.affiliateUrl}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="open-tool-link flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl btn-cyber-primary text-white text-xs sm:text-sm font-bold"
+                  class="open-tool-link flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl btn-cyber-primary text-white text-xs sm:text-sm font-bold whitespace-nowrap"
                 >
                   <span>Open Tool</span>
                   <span>↗</span>
@@ -905,28 +999,29 @@ Give me:
     }
 
     function attachCardListeners() {
-      document.querySelectorAll('.save-btn').forEach((btn) => {
+      el.toolsGrid.querySelectorAll('.save-btn').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           toggleSaveTool(btn.getAttribute('data-save-id'));
         });
       });
 
-      document.querySelectorAll('.instant-copy-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
+      el.toolsGrid.querySelectorAll('.instant-copy-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           const tool = TOOLS_DATA.find((t) => t.id === btn.getAttribute('data-instant-copy'));
           if (tool) copyPromptText(tool.prompt);
         });
       });
 
-      document.querySelectorAll('.card-body-trigger').forEach((area) => {
+      el.toolsGrid.querySelectorAll('.card-body-trigger').forEach((area) => {
         area.addEventListener('click', () => {
           const tool = TOOLS_DATA.find((t) => t.id === area.getAttribute('data-details-id'));
           if (tool) openToolModal(tool);
         });
       });
 
-      document.querySelectorAll('.open-tool-link').forEach((link) => {
+      el.toolsGrid.querySelectorAll('.open-tool-link').forEach((link) => {
         link.addEventListener('click', (e) => {
           if (tg?.openLink) {
             e.preventDefault();
@@ -942,31 +1037,37 @@ Give me:
      * 6. MODAL & CLIPBOARD ACTIONS
      * ========================================================================= */
     function updateModalBookmarkButton(toolId) {
+      if (!el.modalBookmarkBtn) return;
       const isSaved = savedIds.has(toolId);
       el.modalBookmarkBtn.className = isSaved
-        ? 'p-2 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-300 transition-colors'
+        ? 'p-2 rounded-xl bg-amber-400/15 border border-amber-400/45 text-amber-300 transition-colors'
         : 'p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700/70 text-slate-400 transition-colors';
     }
 
     function openToolModal(tool) {
+      if (!el.promptModal || !tool) return;
       haptic('light');
       activeModalTool = tool;
-      el.modalIcon.textContent = tool.icon;
-      el.modalTitle.textContent = tool.name;
-      el.modalPricing.textContent = tool.pricing;
-      el.modalPricing.className = `text-[11px] font-semibold px-2 py-0.5 rounded-full ${getPricingBadgeStyle(tool.pricing)}`;
-
-      if (tool.viralTag) {
-        el.modalViralTag.textContent = tool.viralTag;
-        el.modalViralTag.classList.remove('hidden');
-      } else {
-        el.modalViralTag.classList.add('hidden');
+      if (el.modalIcon) el.modalIcon.textContent = tool.icon;
+      if (el.modalTitle) el.modalTitle.textContent = tool.name;
+      if (el.modalPricing) {
+        el.modalPricing.textContent = tool.pricing;
+        el.modalPricing.className = `text-[11px] font-semibold px-2 py-0.5 rounded-full ${getPricingBadgeStyle(tool.pricing)}`;
       }
 
-      el.modalDescription.textContent = tool.description;
-      el.modalProTip.textContent = tool.proTip;
-      el.modalPrompt.textContent = tool.prompt;
-      el.modalOpenLink.href = tool.affiliateUrl;
+      if (el.modalViralTag) {
+        if (tool.viralTag) {
+          el.modalViralTag.textContent = tool.viralTag;
+          el.modalViralTag.classList.remove('hidden');
+        } else {
+          el.modalViralTag.classList.add('hidden');
+        }
+      }
+
+      if (el.modalDescription) el.modalDescription.textContent = tool.description;
+      if (el.modalProTip) el.modalProTip.textContent = tool.proTip;
+      if (el.modalPrompt) el.modalPrompt.textContent = tool.prompt;
+      if (el.modalOpenLink) el.modalOpenLink.href = tool.affiliateUrl;
       updateModalBookmarkButton(tool.id);
 
       el.promptModal.classList.remove('hidden');
@@ -974,12 +1075,14 @@ Give me:
     }
 
     function closeToolModal() {
+      if (!el.promptModal) return;
       el.promptModal.classList.add('hidden');
       document.body.style.overflow = '';
       activeModalTool = null;
     }
 
     function showToast(msg = 'Prompt copied to clipboard!') {
+      if (!el.toast || !el.toastMessage) return;
       clearTimeout(toastTimeout);
       el.toastMessage.textContent = msg;
       el.toast.classList.remove('hidden');
@@ -1021,86 +1124,72 @@ Give me:
     }
 
     /* =========================================================================
-     * 7. EVENT LISTENERS & INITIALIZATION
+     * 7. EVENT LISTENERS & IMMEDIATE STARTUP RENDER
      * ========================================================================= */
-    el.searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      el.clearSearchBtn.classList.toggle('hidden', !searchQuery);
-      renderTools();
-    });
-
-    el.clearSearchBtn.addEventListener('click', () => {
-      searchQuery = '';
-      el.searchInput.value = '';
-      el.clearSearchBtn.classList.add('hidden');
-      renderTools();
-      el.searchInput.focus();
-    });
-
-    el.freeOnlyToggle.addEventListener('click', () => {
-      haptic('light');
-      freeOnly = !freeOnly;
+    function syncFreeOnlyUI() {
+      if (!el.freeOnlyToggle || !el.freeOnlyTrack || !el.freeOnlyThumb) return;
       el.freeOnlyToggle.setAttribute('aria-checked', String(freeOnly));
       el.freeOnlyToggle.className = freeOnly
-        ? 'shrink-0 inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold border transition-all bg-emerald-500/15 text-emerald-300 border-emerald-400/50 shadow-sm shadow-emerald-500/15'
-        : 'shrink-0 inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all bg-[#0D1322] text-slate-200 border-slate-700/75 hover:border-cyan-400/40';
+        ? 'shrink-0 inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold border transition-all bg-emerald-500/15 text-emerald-300 border-emerald-400/50 shadow-sm shadow-emerald-500/15 whitespace-nowrap'
+        : 'shrink-0 inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all bg-[#0D1322] text-slate-200 border-slate-700/80 hover:border-[#00E5FF]/40 whitespace-nowrap';
       el.freeOnlyTrack.className = freeOnly
-        ? 'relative inline-flex h-4 w-7 items-center rounded-full bg-emerald-400 transition-colors'
-        : 'relative inline-flex h-4 w-7 items-center rounded-full bg-slate-700 transition-colors';
+        ? 'relative inline-flex h-4 w-7 items-center rounded-full bg-emerald-400 transition-colors shrink-0'
+        : 'relative inline-flex h-4 w-7 items-center rounded-full bg-slate-700 transition-colors shrink-0';
       el.freeOnlyThumb.className = freeOnly
         ? 'inline-block h-3 w-3 transform rounded-full bg-slate-950 transition-transform translate-x-3.5'
         : 'inline-block h-3 w-3 transform rounded-full bg-white transition-transform translate-x-0.5';
+    }
+
+    el.searchInput?.addEventListener('input', (e) => {
+      searchQuery = e.target.value || '';
+      el.clearSearchBtn?.classList.toggle('hidden', !searchQuery);
+      renderTools();
+    });
+
+    el.clearSearchBtn?.addEventListener('click', () => {
+      searchQuery = '';
+      if (el.searchInput) el.searchInput.value = '';
+      el.clearSearchBtn.classList.add('hidden');
+      renderTools();
+      el.searchInput?.focus();
+    });
+
+    el.freeOnlyToggle?.addEventListener('click', () => {
+      haptic('light');
+      freeOnly = !freeOnly;
+      syncFreeOnlyUI();
       renderCategories();
       renderTools();
     });
 
-    el.resetFiltersBtn.addEventListener('click', () => {
+    el.resetFiltersBtn?.addEventListener('click', () => {
       haptic('light');
       activeCategory = 'All';
       freeOnly = false;
       searchQuery = '';
-      el.searchInput.value = '';
-      el.clearSearchBtn.classList.add('hidden');
-      el.freeOnlyToggle.setAttribute('aria-checked', 'false');
-      el.freeOnlyToggle.className =
-        'shrink-0 inline-flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all bg-[#0D1322] text-slate-200 border-slate-700/75 hover:border-cyan-400/40';
-      el.freeOnlyTrack.className =
-        'relative inline-flex h-4 w-7 items-center rounded-full bg-slate-700 transition-colors';
-      el.freeOnlyThumb.className =
-        'inline-block h-3 w-3 transform rounded-full bg-white transition-transform translate-x-0.5';
+      if (el.searchInput) el.searchInput.value = '';
+      el.clearSearchBtn?.classList.add('hidden');
+      syncFreeOnlyUI();
       renderCategories();
       renderTools();
     });
 
-    el.resetFiltersBtn.addEventListener('click', () => {
-      haptic('light');
-      activeCategory = 'All';
-      freeOnly = false;
-      searchQuery = '';
-      el.searchInput.value = '';
-      el.clearSearchBtn.classList.add('hidden');
-      el.freeOnlyToggle.className =
-        'shrink-0 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all bg-[#0D1322] text-slate-300 border-slate-700/75 hover:border-emerald-400/40';
-      renderCategories();
-      renderTools();
-    });
+    el.closeModalBtn?.addEventListener('click', closeToolModal);
+    el.modalBackdrop?.addEventListener('click', closeToolModal);
 
-    el.closeModalBtn.addEventListener('click', closeToolModal);
-    el.modalBackdrop.addEventListener('click', closeToolModal);
-
-    el.modalBookmarkBtn.addEventListener('click', () => {
+    el.modalBookmarkBtn?.addEventListener('click', () => {
       if (activeModalTool) toggleSaveTool(activeModalTool.id);
     });
 
-    el.quickCopyBtn.addEventListener('click', () => {
+    el.quickCopyBtn?.addEventListener('click', () => {
       if (activeModalTool) copyPromptText(activeModalTool.prompt);
     });
 
-    el.modalCopyBtn.addEventListener('click', () => {
+    el.modalCopyBtn?.addEventListener('click', () => {
       if (activeModalTool) copyPromptText(activeModalTool.prompt);
     });
 
-    el.modalOpenLink.addEventListener('click', (e) => {
+    el.modalOpenLink?.addEventListener('click', (e) => {
       if (activeModalTool && tg?.openLink) {
         e.preventDefault();
         openExternalUrl(activeModalTool.affiliateUrl);
@@ -1108,15 +1197,20 @@ Give me:
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !el.promptModal.classList.contains('hidden')) {
+      if (e.key === 'Escape' && el.promptModal && !el.promptModal.classList.contains('hidden')) {
         closeToolModal();
       }
     });
 
-    // Boot App
-    renderSpotlight();
-    renderCategories();
-    renderTools();
+    // Render immediately on page load so all 8 tools and spotlight appear right away
+    function initApp() {
+      syncFreeOnlyUI();
+      renderSpotlight();
+      renderCategories();
+      renderTools();
+    }
+
+    initApp();
   </script>
 </body>
 </html>
