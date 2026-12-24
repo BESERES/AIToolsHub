@@ -1,4 +1,5 @@
-
+Html
+<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -208,7 +209,7 @@
       <!-- Quick Join Channel Pill -->
       <a
         id="headerChannelBtn"
-        href="https://t.me/your_channel_here"
+        href="https://t.me/AI_Tools_Stack"
         target="_blank"
         rel="noopener noreferrer"
         class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0D1322]/90 hover:bg-slate-800 border border-cyan-400/30 text-xs font-semibold text-cyan-300 shadow-sm transition-colors"
@@ -270,7 +271,7 @@
     </div>
 
     <!-- Tools Grid -->
-    <main id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+    <main id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
       <!-- Cards rendered by JS -->
     </main>
 
@@ -302,7 +303,7 @@
       </p>
       <a
         id="footerChannelBtn"
-        href="https://t.me/your_channel_here"
+        href="https://t.me/AI_Tools_Stack"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-2xl btn-cyber-primary text-white text-sm font-bold"
@@ -440,7 +441,7 @@
      *    - Set `featured: true` on whichever tool you featured in your latest Short.
      * ========================================================================= */
 
-    const TELEGRAM_CHANNEL_URL = 'https://t.me/your_channel_here';
+    const TELEGRAM_CHANNEL_URL = 'https://t.me/AI_Tools_Stack';
 
     const CATEGORIES = [
       { id: 'All', label: 'All', icon: '' },
@@ -661,6 +662,11 @@ Give me:
         e.preventDefault();
         haptic('light');
         tg.openTelegramLink(TELEGRAM_CHANNEL_URL);
+        return;
+      }
+      if (tg?.openLink) {
+        e.preventDefault();
+        openExternalUrl(TELEGRAM_CHANNEL_URL);
       }
     }
 
